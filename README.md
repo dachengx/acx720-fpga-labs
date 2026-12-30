@@ -2,6 +2,12 @@
 
 This repository contains Verilog labs for the ACX720 V3 FPGA board. The labs follow the chapter order of the lab manual and use Vivado 2018.3 for simulation and on-board debugging.
 
+## Code attribution
+
+Most of the Verilog code in this repository comes from the [ACX720 V3 tutorial and accompanying examples](https://fpga.cn/doc/acx720-v3) by the 小梅哥 FPGA team (武汉芯路恒科技有限公司). I keep these projects as a record of my own lab work. I did not write the original examples.
+
+This repository grants no additional license to the tutorial code.
+
 ## Hardware
 
 | Component | Vivado 2018.3 part name |
