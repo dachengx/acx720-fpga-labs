@@ -1,5 +1,5 @@
-# Vivado 工程保留 .xpr、源码、仿真激励、.xdc 约束和 IP 配置。
-# 以下目录是本机缓存、硬件调试记录、综合、实现和仿真输出。
+# Keep Vivado projects (.xpr), sources, testbenches, constraints (.xdc), and IP configurations.
+# Ignore local caches, hardware debug data, and synthesis, implementation, and simulation outputs.
 .Xil/
 *.cache/
 *.gen/
@@ -10,14 +10,13 @@
 *.sim/
 xsim.dir/
 
-# Vivado 2018.3 把 ILA 和 VIO 的生成文件也放在 .srcs 中。
-# 只过滤这两类调试 IP 的输出，保留可重新生成 IP 的配置。
-**/*.srcs/sources_1/ip/ila_[0-9]*/*
-**/*.srcs/sources_1/ip/vio_[0-9]*/*
-!**/*.srcs/sources_1/ip/*/*.xci
-!**/*.srcs/sources_1/ip/*/*.xcix
+# Keep Vivado IP configurations and ignore generated files in each IP directory.
+# Store custom sources and memory initialization data outside these directories.
+**/*.srcs/sources_*/ip/*/*
+!**/*.srcs/sources_*/ip/*/*.xci
+!**/*.srcs/sources_*/ip/*/*.xcix
 
-# 在工程目录直接运行 Vivado 或 XSim 时产生的日志、波形和报告。
+# Logs, waveforms, and reports from Vivado or XSim runs in the project directory.
 *.jou
 *.log
 vivado*.str
@@ -28,14 +27,14 @@ vivado*.str
 *.vdi
 *.vds
 
-# 导出的比特流和调试探针。仅在根目录和工程顶层排除 .bin，
-# 避免误忽略源码目录中的存储器初始化数据。
+# Exported bitstreams and debug probes. Ignore .bin files only at the repository root
+# and one level below it to keep memory initialization data in source directories.
 *.bit
 *.ltx
 /*.bin
 /*/*.bin
 
-# 系统目录信息
+# Operating system metadata
 Thumbs.db
 Desktop.ini
 .DS_Store
