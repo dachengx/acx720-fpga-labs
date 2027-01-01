@@ -96,7 +96,7 @@ module ADC_test (
         .En_Conv  (Conv_Done),
         .Conv_Done(),
         .ADC_State(Conv_Done),
-        .DIV_PARAM(8'd13),
+        .DIV_PARAM(8'd2),
 
         .ADC_SCLK(ADC_SCLK),
         .ADC_DOUT(ADC_DOUT),

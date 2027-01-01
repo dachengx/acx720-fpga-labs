@@ -1,0 +1,54 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company:
+// Engineer:
+//
+// Create Date: 01/01/2027 12:14:56 PM
+// Design Name:
+// Module Name: Channel_Slect
+// Project Name:
+// Target Devices:
+// Tool Versions:
+// Description:
+//
+// Dependencies:
+//
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+//
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module Channel_Slect (
+    Clk,
+    Rst_n,
+    key_in,
+    ADC_CHSEL
+);
+
+    input Clk;
+    input Rst_n;
+    input key_in;
+
+    output reg [2:0] ADC_CHSEL;
+
+    wire key_state;
+    wire key_flag;
+
+    key_filter key_filter (
+        .Clk      (Clk),
+        .Rst_n    (Rst_n),
+        .key_in   (key_in),
+        .key_flag (key_flag),
+        .key_state(key_state)
+    );
+
+    always @(posedge Clk or negedge Rst_n)
+        if (!Rst_n) ADC_CHSEL <= 0;
+        else if (key_flag && !key_state) begin
+            if (ADC_CHSEL == 3'b111) ADC_CHSEL <= 3'd0;
+            else ADC_CHSEL <= ADC_CHSEL + 1'b1;
+        end else ADC_CHSEL <= ADC_CHSEL;
+
+endmodule

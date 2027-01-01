@@ -40,7 +40,7 @@ module adc128s022_tb;
     reg ADC_DOUT;
     wire ADC_DIN;
 
-    assign DIV_PARAM = 13;
+    assign DIV_PARAM = 2;
 
     reg [11:0] memory  [4095:0];
 
